@@ -1,5 +1,6 @@
 import pygame
 
+from asset_loader import blit_center, rotate_center, scaled_sprite
 from bomb import Bomb
 from circleshape import CircleShape
 from constants import *
@@ -35,13 +36,8 @@ class Player(CircleShape):
         if self.invincible_timer > 0 and int(self.invincible_timer * 10) % 2 == 0:
             return
 
-        points = self.triangle()
-        color = (242, 248, 255)
-        if self.weapon == "spread":
-            color = (255, 120, 222)
-        elif self.weapon == "heavy":
-            color = (255, 213, 111)
-        pygame.draw.polygon(screen,color,points,LINE_WIDTH)
+        ship = scaled_sprite("ship.png", self.radius * 4.4)
+        blit_center(screen, rotate_center(ship, 180 - self.rotation), self.position)
 
         if self.shield_timer > 0:
             pygame.draw.circle(screen, (88, 224, 255), self.position, self.radius + 9, 2)
@@ -78,13 +74,13 @@ class Player(CircleShape):
 
         keys = pygame.key.get_pressed()
 
-        if keys[pygame.K_a]:
+        if keys[pygame.K_a] or keys[pygame.K_LEFT]:
             self.rotate(-dt)
-        if keys[pygame.K_d]:
+        if keys[pygame.K_d] or keys[pygame.K_RIGHT]:
             self.rotate(dt)
-        if keys[pygame.K_w]:
+        if keys[pygame.K_w] or keys[pygame.K_UP]:
             self.thrust(dt)
-        if keys[pygame.K_s]:
+        if keys[pygame.K_s] or keys[pygame.K_DOWN]:
             self.thrust(-dt * 0.55)
         if keys[pygame.K_SPACE] and self.cool_down <= 0:
             self.shoot()

@@ -163,7 +163,7 @@ def draw_hud(
         text = font.render(line, True, (224, 232, 244))
         screen.blit(text, (18, 16 + index * 28))
 
-    hint = font.render("W/S thrust  A/D turn  Space fire  X bomb", True, (132, 146, 168))
+    hint = font.render("Arrows move  Space fire  X bomb", True, (132, 146, 168))
     screen.blit(hint, (SCREEN_WIDTH - hint.get_width() - 18, 18))
 
     if game_over:

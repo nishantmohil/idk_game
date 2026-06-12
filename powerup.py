@@ -2,6 +2,7 @@ import random
 
 import pygame
 
+from asset_loader import blit_center, icon_sprite, rotate_center
 from circleshape import CircleShape
 from constants import POWERUP_RADIUS, POWERUP_DURATION_SECONDS
 
@@ -37,11 +38,6 @@ class PowerUp(CircleShape):
 
     def draw(self, screen: pygame.Surface) -> None:
         color = POWERUP_COLORS[self.kind]
-        points = [
-            self.position + pygame.Vector2(0, -self.radius).rotate(self.rotation),
-            self.position + pygame.Vector2(self.radius, 0).rotate(self.rotation),
-            self.position + pygame.Vector2(0, self.radius).rotate(self.rotation),
-            self.position + pygame.Vector2(-self.radius, 0).rotate(self.rotation),
-        ]
-        pygame.draw.polygon(screen, color, points, 2)
-        pygame.draw.circle(screen, color, self.position, 3)
+        image = icon_sprite(self.kind, self.radius * 3.3)
+        blit_center(screen, rotate_center(image, self.rotation * 0.18), self.position)
+        pygame.draw.circle(screen, color, self.position, self.radius + 4, 1)

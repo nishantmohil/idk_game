@@ -3,6 +3,7 @@ import random
 from circleshape import *
 import math
 import pygame
+from asset_loader import blit_center, rotate_center, scaled_sprite
 from constants import *
 from logger import log_event
 
@@ -17,12 +18,8 @@ class Asteroid(CircleShape):
         ]
     
     def draw(self,screen):
-        points = []
-        for i, scale in enumerate(self.lumps):
-            angle = self.rotation + (360 / len(self.lumps)) * i
-            offset = pygame.Vector2(0, -self.radius * scale).rotate(angle)
-            points.append(self.position + offset)
-        pygame.draw.polygon(screen, (205, 211, 219), points, LINE_WIDTH)
+        image = scaled_sprite("asteroid.png", self.radius * 2.45)
+        blit_center(screen, rotate_center(image, self.rotation), self.position)
     
     def update(self,dt):
         self.position += (self.velocity * dt)

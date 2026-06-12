@@ -1,5 +1,6 @@
 import pygame
 
+from asset_loader import blit_center, scaled_sprite
 from circleshape import CircleShape
 from constants import BOMB_EXPLOSION_RADIUS, BOMB_FUSE_SECONDS, BOMB_RADIUS
 
@@ -40,6 +41,5 @@ class Bomb(CircleShape):
             pygame.draw.circle(screen, (255, 118, 74), self.position, self.radius * 0.55, 2)
             return
 
-        pulse = int(60 * max(0.0, self.fuse / BOMB_FUSE_SECONDS))
-        pygame.draw.circle(screen, (255, 201, 89), self.position, self.radius)
-        pygame.draw.circle(screen, (255, 80 + pulse, 76), self.position, self.radius, 2)
+        image = scaled_sprite("icon_bomb.png", self.radius * 4.6)
+        blit_center(screen, image, self.position)
