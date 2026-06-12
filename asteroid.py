@@ -9,12 +9,25 @@ from logger import log_event
 class Asteroid(CircleShape):
     def __init__(self, x: float, y: float, radius: float) -> None:
         super().__init__(x, y, radius)
+        self.rotation = random.uniform(0, 360)
+        self.spin = random.uniform(-45, 45)
+        self.lumps = [
+            random.uniform(0.72, 1.18)
+            for _ in range(random.randint(9, 14))
+        ]
     
     def draw(self,screen):
-        pygame.draw.circle(screen,"white",self.position,self.radius)
+        points = []
+        for i, scale in enumerate(self.lumps):
+            angle = self.rotation + (360 / len(self.lumps)) * i
+            offset = pygame.Vector2(0, -self.radius * scale).rotate(angle)
+            points.append(self.position + offset)
+        pygame.draw.polygon(screen, (205, 211, 219), points, LINE_WIDTH)
     
     def update(self,dt):
         self.position += (self.velocity * dt)
+        self.rotation += self.spin * dt
+        self.wrap_position()
 
     def collides_with(self, other):
         self.dist = math.dist(self.position,other.position)
